@@ -1,0 +1,104 @@
+<!-- <mvc:View
+    height="100%"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:mdc="sap.ui.mdc"
+    xmlns:mdct="sap.ui.mdc.table"
+    controllerName="project1.controller.View1">
+
+    <mdc:Table
+        id="PersonsTable"
+        header="Persons Data"
+        width="100%"
+        showRowCount="true"
+        type="Table"
+        items="personsJSON>/"
+        delegate='{
+            "name": "sap/ui/mdc/TableDelegate",
+            "payload": {}
+        }'>
+
+        <mdc:columns>
+            <mdct:Column propertyKey="ohrId" header="OHR ID">
+                <Text text="{personsJSON>ohrId}" />
+            </mdct:Column>
+
+            <mdct:Column propertyKey="firstName" header="First Name">
+                <Text text="{personsJSON>firstName}" />
+            </mdct:Column>
+
+            <mdct:Column propertyKey="lastName" header="Last Name">
+                <Text text="{personsJSON>lastName}" />
+            </mdct:Column>
+
+            <mdct:Column propertyKey="email" header="Email">
+                <Text text="{personsJSON>email}" />
+            </mdct:Column>
+
+            <mdct:Column propertyKey="age" header="Age">
+                <Text text="{personsJSON>age}" />
+            </mdct:Column>
+        </mdc:columns>
+
+    </mdc:Table>
+</mvc:View> -->
+
+
+<mvc:View
+    height="100%"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:mdc="sap.ui.mdc"
+    xmlns:mdct="sap.ui.mdc.table"
+    controllerName="project1.controller.View1">
+ 
+    <mdc:Table
+    id="PersonsTable"
+    header="Persons Data"
+    type="ResponsiveTable"
+    showRowCount="true"
+    delegate='{
+        "name": "project1/delegate/PersonsTableDelegate",
+        "payload": {
+            "bindingPath": "personsJSON/users"
+        }
+    }'
+    p13nMode="Column,Sort">
+
+    <mdc:columns>
+        <mdct:Column propertyKey="ohrId" header="OHR ID">
+            <mdct:template>
+                <Text text="{personsJSON>ohrId}" />
+            </mdct:template>
+        </mdct:Column>
+
+        <mdct:Column propertyKey="firstName" header="First Name">
+            <mdct:template>
+                <Text text="{personsJSON>firstName}" />
+            </mdct:template>
+        </mdct:Column>
+
+        <mdct:Column propertyKey="lastName" header="Last Name">
+            <mdct:template>
+                <Text text="{personsJSON>lastName}" />
+            </mdct:template>
+        </mdct:Column>
+
+        <mdct:Column propertyKey="email" header="Email">
+            <mdct:template>
+                <Text text="{personsJSON>email}" />
+            </mdct:template>
+        </mdct:Column>
+
+        <mdct:Column propertyKey="age" header="Age">
+            <mdct:template>
+                <Text text="{personsJSON>age}" />
+            </mdct:template>
+        </mdct:Column>
+    </mdc:columns>
+</mdc:Table>
+</mvc:View>

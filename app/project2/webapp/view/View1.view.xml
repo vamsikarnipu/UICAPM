@@ -1,0 +1,33 @@
+<mvc:View 
+    controllerName="project2.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:mdc="sap.ui.mdc"
+    xmlns:table="sap.ui.mdc.table">
+    
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <mdc:Table 
+                id="personTable"
+                autoBindOnInit="true"
+                width="100%"
+                p13nMode="Sort,Filter"
+                selectionMode="Multi"
+                delegate='{
+                    "name": "project2/delegate/PersonTableDelegate",
+                    "payload": {
+                        "collectionPath": "/Persons"
+                    }
+                }'
+                showRowCount="true"
+                threshold="1000"
+                enableAutoColumnWidth="true">
+                
+                <mdc:type>
+                    <table:GridTableType rowCountMode="Auto" />
+                </mdc:type>
+            </mdc:Table>
+        </content>
+    </Page>
+</mvc:View>
+ 

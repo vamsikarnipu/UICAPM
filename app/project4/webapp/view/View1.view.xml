@@ -1,0 +1,79 @@
+<mvc:View
+    controllerName="project3.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mdc="sap.ui.mdc"
+    xmlns:table="sap.ui.mdc.table">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <!-- Toolbar with CRUD and utility buttons -->
+            <Toolbar>
+                <!-- Entry Type Select (like friend's) -->
+                <Select id="entryTypeSelect" selectedKey="{viewStateModel>/sSelectedEntryType}" change=".onEntryTypeChange">
+                    <items>
+                        <core:Item key="Persons" text="All Persons" />
+                        <!-- Add more items as needed -->
+                    </items>
+                </Select>
+                <ToolbarSpacer />
+                <!-- Add Button -->
+                <Button
+                    icon="sap-icon://add"
+                    tooltip="Create Entry"
+                    press=".onAddPress" />
+                <!-- Copy to Clipboard Button -->
+                <Button
+                    icon="sap-icon://copy"
+                    tooltip="Copy to Clipboard"
+                    enabled="{model>/hasSelected}"
+                    press=".onCopyToClipboard" />
+                <!-- Edit Button -->
+                <Button
+                    icon="sap-icon://edit"
+                    tooltip="Edit Entry"
+                    press=".onEditPress" />
+                <!-- Delete Button -->
+                <Button
+                    icon="sap-icon://delete"
+                    tooltip="Delete Entry"
+                    enabled="{model>/hasSelected}"
+                    press=".onDeletePress" />
+                <!-- Upload SplitButton (Menu defined separately) -->
+                <SplitButton
+                    icon="sap-icon://upload"
+                    tooltip="Upload"
+                    type="Transparent"
+                    press=".onUploadPress"
+                    menu="uploadMenu" />
+                <!-- Alignment SegmentedButton -->
+                <SegmentedButton id="alignToggle" selectedKey="less" select=".onAlignToggle">
+                    <items>
+                        <SegmentedButtonItem key="more" icon="sap-icon://detail-more" />
+                        <SegmentedButtonItem key="less" icon="sap-icon://detail-less" />
+                    </items>
+                </SegmentedButton>
+                <!-- Save and Cancel for CRUD -->
+                <Button
+                    icon="sap-icon://save"
+                    tooltip="Save Changes"
+                    enabled="{model>/hasPendingChanges}"
+                    press=".onSaveChanges" />
+                <Button
+                    icon="sap-icon://undo"
+                    tooltip="Cancel Changes"
+                    enabled="{model>/hasPendingChanges}"
+                    press=".onCancelChanges" />
+            </Toolbar>
+            <!-- Upload Menu (assigned to SplitButton) -->
+            <Menu id="uploadMenu">
+                <items>
+                    <MenuItem text="Upload Template" press=".onUploadTemplate" />
+                    <MenuItem text="Download Template" press=".onDownloadTemplate" />
+                </items>
+            </Menu>
+            <!-- Container for programmatic table -->
+            <VBox id="tableContainer" fitContainer="true" />
+        </content>
+    </Page>
+</mvc:View>

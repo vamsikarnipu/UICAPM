@@ -1,0 +1,102 @@
+<mvc:View
+    controllerName="project3.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mdc="sap.ui.mdc"
+    xmlns:table="sap.ui.mdc.table">
+    
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <!-- Toolbar with CRUD and utility buttons -->
+            <Toolbar>
+                <!-- Entry Type Select -->
+                <Select id="entryTypeSelect" selectedKey="{viewStateModel>/sSelectedEntryType}" change=".onEntryTypeChange">
+                    <items>
+                        <core:Item key="Persons" text="All Persons" />
+                    </items>
+                </Select>
+                <ToolbarSpacer />
+                <!-- Add Button -->
+                <Button
+                    icon="sap-icon://add"
+                    tooltip="Create Entry"
+                    press=".onAddPress" />
+                <!-- Copy to Clipboard Button -->
+                <Button
+                    icon="sap-icon://copy"
+                    tooltip="Copy to Clipboard"
+                    enabled="{model>/hasSelected}"
+                    press=".onCopyToClipboard" />
+                <!-- Edit Button -->
+                <Button
+                    icon="sap-icon://edit"
+                    tooltip="Edit Entry"
+                    press=".onEditPress" />
+                <!-- Delete Button -->
+                <Button
+                    icon="sap-icon://delete"
+                    tooltip="Delete Entry"
+                    enabled="{model>/hasSelected}"
+                    press=".onDeletePress" />
+                <!-- Upload SplitButton -->
+                <SplitButton
+                    icon="sap-icon://upload"
+                    tooltip="Upload"
+                    type="Transparent"
+                    press=".onUploadPress"
+                    menu="uploadMenu" />
+                <!-- Alignment SegmentedButton -->
+                <SegmentedButton id="alignToggle" selectedKey="less" select=".onAlignToggle">
+                    <items>
+                        <SegmentedButtonItem key="more" icon="sap-icon://detail-more" />
+                        <SegmentedButtonItem key="less" icon="sap-icon://detail-less" />
+                    </items>
+                </SegmentedButton>
+                <!-- Save and Cancel -->
+                <Button
+                    icon="sap-icon://save"
+                    tooltip="Save Changes"
+                    enabled="{model>/hasPendingChanges}"
+                    press=".onSaveChanges" />
+                <Button
+                    icon="sap-icon://undo"
+                    tooltip="Cancel Changes"
+                    enabled="{model>/hasPendingChanges}"
+                    press=".onCancelChanges" />
+            </Toolbar>
+            
+            <!-- Upload Menu -->
+            <Menu id="uploadMenu">
+                <items>
+                    <MenuItem text="Upload Template" press=".onUploadTemplate" />
+                    <MenuItem text="Download Template" press=".onDownloadTemplate" />
+                </items>
+            </Menu>
+            
+            <!-- MDC Table with dynamic columns -->
+            <mdc:Table
+                id="personTable"
+                autoBindOnInit="false"
+                width="100%"
+                p13nMode="Column,Sort,Filter,Group"
+                selectionMode="Multi"
+                delegate='{
+                    "name": "project3/delegate/PersonTableDelegate",
+                    "payload": {
+                        "collectionPath": "/Persons"
+                    }
+                }'
+                showRowCount="true"
+                threshold="1000"
+                enableAutoColumnWidth="true">
+                
+                <!-- NO columns defined - will be added dynamically by controller -->
+                
+                <mdc:type>
+                    <table:ResponsiveTableType />
+                </mdc:type>
+            </mdc:Table>
+        </content>
+    </Page>
+</mvc:View>
